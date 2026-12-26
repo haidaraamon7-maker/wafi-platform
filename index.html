@@ -5,161 +5,619 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WAFI | وافي</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7f8;color:#183344}
-header{background:#102e40;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;color:#55dfb0}
-nav a{color:white;text-decoration:none;margin:0 10px}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#102e40,#246477);color:white}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7f8;
+color:#183344;
+}
+
+header{
+background:#102e40;
+color:white;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#55dfb0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 10px;
+}
+
+.hero{
+text-align:center;
+padding:75px 20px;
+background:linear-gradient(135deg,#102e40,#246477);
+color:white;
+}
+
 .hero h1{font-size:38px}
-.hero p{font-size:18px;line-height:2;color:#dcebed}
-.btn{border:0;border-radius:9px;padding:14px 25px;background:#55dfb0;color:#102e40;font-weight:bold;cursor:pointer;margin:8px;font-size:15px}
-.outline{background:transparent;border:1px solid #55dfb0;color:#55dfb0}
-section{padding:45px 7%;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:30px}
-.card{background:white;padding:27px 20px;border-radius:15px;box-shadow:0 5px 20px #0000000a}
+
+.hero p{
+font-size:18px;
+line-height:2;
+color:#dcebed;
+}
+
+.btn{
+border:0;
+border-radius:9px;
+padding:14px 25px;
+background:#55dfb0;
+color:#102e40;
+font-weight:bold;
+cursor:pointer;
+margin:8px;
+font-size:15px;
+}
+
+.outline{
+background:transparent;
+border:1px solid #55dfb0;
+color:#55dfb0;
+}
+
+section{
+padding:45px 7%;
+text-align:center;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:18px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:27px 20px;
+border-radius:15px;
+box-shadow:0 5px 20px #0000000a;
+}
+
 .card h3{color:#168b70}
-.card p{line-height:1.8;color:#687986}
-.panel{display:none;max-width:430px;margin:35px auto;background:white;padding:28px;border-radius:16px;box-shadow:0 5px 25px #0001}
-input{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
+
+.card p{
+line-height:1.8;
+color:#687986;
+}
+
+.panel{
+display:none;
+max-width:430px;
+margin:35px auto;
+background:white;
+padding:28px;
+border-radius:16px;
+box-shadow:0 5px 25px #0001;
+}
+
+.panel h2{text-align:center}
+
+input{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+font-size:16px;
+}
+
 .panel button{width:100%}
-footer{background:#102e40;color:white;text-align:center;padding:25px}
+
+.message{
+padding:12px;
+margin:12px 0;
+border-radius:8px;
+display:none;
+line-height:1.7;
+}
+
+.success{
+display:block;
+background:#e2f8ed;
+color:#087443;
+}
+
+.error{
+display:block;
+background:#ffe9e9;
+color:#b42318;
+}
+
+#dashboard{
+display:none;
+max-width:600px;
+margin:35px auto;
+padding:30px;
+background:white;
+border-radius:15px;
+text-align:center;
+}
+
+footer{
+background:#102e40;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+@media(max-width:600px){
+.hero h1{font-size:29px}
+header{gap:15px}
+nav a{margin:0 5px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
 <div class="logo">WAFI | وافي</div>
-<nav><a href="#features">المميزات</a></nav>
+<nav>
+<a href="#features">المميزات</a>
+</nav>
 </header>
 
-<div class="hero" id="home">
+<div class="hero">
 <h1>مرحباً بك في وافي</h1>
-<p>منصة ذكية لإدارة ولاء الزبائن<br>
-ساعد مطعمك على النمو وكافئ زبائنك بطريقة مبتكرة.</p>
-<button class="btn" onclick="showPanel('register')">سجّل مطعمك الآن</button>
-<button class="btn outline" onclick="showPanel('login')">دخول المطاعم</button>
+
+<p>
+منصة ذكية لإدارة ولاء الزبائن<br>
+ساعد مطعمك على النمو وكافئ زبائنك بطريقة مبتكرة.
+</p>
+
+<button class="btn" onclick="showPanel('register')">
+سجّل مطعمك الآن
+</button>
+
+<button class="btn outline" onclick="showPanel('login')">
+دخول المطاعم
+</button>
 </div>
+
+<!-- إنشاء حساب -->
 
 <div class="panel" id="register">
+
 <h2>إنشاء حساب مطعم</h2>
-<input id="restaurant" placeholder="اسم المطعم">
-<input id="owner" placeholder="اسم المسؤول">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<button class="btn" onclick="registerRestaurant()">إنشاء الحساب</button>
-<button class="btn outline" onclick="hidePanels()">إغلاق</button>
+
+<div id="registerMessage" class="message"></div>
+
+<form id="registerForm">
+
+<input
+id="restaurant"
+type="text"
+placeholder="اسم المطعم"
+required
+>
+
+<input
+id="owner"
+type="text"
+placeholder="اسم المسؤول"
+required
+>
+
+<input
+id="email"
+type="email"
+placeholder="البريد الإلكتروني"
+required
+>
+
+<input
+id="password"
+type="password"
+placeholder="كلمة المرور (6 أحرف على الأقل)"
+minlength="6"
+required
+>
+
+<button class="btn" type="submit">
+إنشاء الحساب
+</button>
+
+</form>
+
+<button class="btn outline" onclick="hidePanels()">
+إغلاق
+</button>
+
 </div>
+
+<!-- تسجيل الدخول -->
 
 <div class="panel" id="login">
+
 <h2>تسجيل دخول المطعم</h2>
-<input type="email" placeholder="البريد الإلكتروني">
-<input type="password" placeholder="كلمة المرور">
-<button class="btn" onclick="alert('سيتم تفعيل تسجيل الدخول بعد ربط قاعدة البيانات.')">دخول</button>
-<button class="btn outline" onclick="hidePanels()">إغلاق</button>
+
+<div id="loginMessage" class="message"></div>
+
+<form id="loginForm">
+
+<input
+id="loginEmail"
+type="email"
+placeholder="البريد الإلكتروني"
+required
+>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="كلمة المرور"
+required
+>
+
+<button class="btn" type="submit">
+دخول
+</button>
+
+</form>
+
+<button class="btn outline" onclick="hidePanels()">
+إغلاق
+</button>
+
 </div>
 
+<!-- لوحة التحكم -->
+
+<div id="dashboard">
+
+<h2>مرحباً بك في لوحة تحكم وافي</h2>
+
+<h3 id="restaurantTitle"></h3>
+
+<p id="ownerTitle"></p>
+
+<p>تم تسجيل دخولك بنجاح.</p>
+
+<button class="btn" onclick="logoutRestaurant()">
+تسجيل الخروج
+</button>
+
+</div>
+
+<!-- المميزات -->
+
 <section id="features">
+
 <h2>كل ما يحتاجه مطعمك</h2>
+
 <div class="cards">
-<div class="card"><h3>🎁 بطاقات الولاء</h3><p>أنشئ بطاقات ولاء رقمية لزبائنك.</p></div>
-<div class="card"><h3>⭐ نظام النقاط</h3><p>امنح زبائنك نقاطاً مع كل عملية شراء.</p></div>
-<div class="card"><h3>📱 QR Code</h3><p>سهولة التعرف على الزبائن وتسجيل الزيارات.</p></div>
-<div class="card"><h3>📊 التقارير</h3><p>تابع أداء مطعمك ونشاط زبائنك.</p></div>
+
+<div class="card">
+<h3>🎁 بطاقات الولاء</h3>
+<p>أنشئ بطاقات ولاء رقمية لزبائنك.</p>
+</div>
+
+<div class="card">
+<h3>⭐ نظام النقاط</h3>
+<p>امنح زبائنك نقاطاً مع كل عملية شراء.</p>
+</div>
+
+<div class="card">
+<h3>📱 QR Code</h3>
+<p>سهولة التعرف على الزبائن وتسجيل الزيارات.</p>
+</div>
+
+<div class="card">
+<h3>📊 التقارير</h3>
+<p>تابع أداء مطعمك ونشاط زبائنك.</p>
+</div>
+
 </div>
 </section>
 
 <section>
+
 <h2>ابدأ مع WAFI اليوم</h2>
+
 <p>اجعل زبائنك يعودون إليك مرة بعد مرة.</p>
-<button class="btn" onclick="showPanel('register')">اشترك الآن</button>
+
+<button class="btn" onclick="showPanel('register')">
+اشترك الآن
+</button>
+
 </section>
 
-<footer>WAFI © 2026 - جميع الحقوق محفوظة</footer>
+<footer>
+WAFI © 2026 - جميع الحقوق محفوظة
+</footer>
 
-<script>
-function showPanel(id){
-hidePanels();
-document.getElementById(id).style.display='block';
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function hidePanels(){
-document.getElementById('register').style.display='none';
-document.getElementById('login').style.display='none';
-}
-</script>
+<!-- Supabase -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+
 <script>
-async function registerRestaurant() {
-  const restaurantName = document.getElementById("restaurant").value.trim();
-  const ownerName = document.getElementById("owner").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
 
-  if (!restaurantName || !ownerName || !email || !password) {
-    alert("يرجى ملء جميع الحقول");
-    return;
-  }
+// إعدادات Supabase
 
-  if (password.length < 6) {
-    alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
-    return;
-  }
+const SUPABASE_URL = "https://bfcfpbkthntxdgvuxvmj.supabase.co";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      emailRedirectTo: "https://haidaraamon7-maker.github.io/wafi-platform/",
-      data: {
-        restaurant_name: restaurantName,
-        owner_name: ownerName
-      }
-    }
-  });
+const SUPABASE_KEY = "sb_publishable_3hr_7YGW3Z85M9ADbtyU1A_CK0GFYuo";
 
-  if (error) {
-    alert("حدث خطأ: " + error.message);
-    return;
-  }
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-  alert("تم إنشاء الحساب. افتح بريدك الإلكتروني واضغط رابط التأكيد للعودة إلى WAFI.");
+// إظهار وإخفاء النوافذ
+
+function showPanel(id){
+
+hidePanels();
+
+document.getElementById(id).style.display="block";
+
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+
 }
-  const restaurantName = document.getElementById("restaurant").value.trim();
-  const ownerName = document.getElementById("owner").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
 
-  if (!restaurantName || !ownerName || !email || !password) {
-    alert("يرجى ملء جميع الحقول");
-    return;
-  }
+function hidePanels(){
 
-  if (password.length < 6) {
-    alert("كلمة المرور يجب أن تكون 6 أحرف على الأقل");
-    return;
-  }
+document.getElementById("register").style.display="none";
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email: email,
-    password: password,
-    options: {
-      data: {
-        restaurant_name: restaurantName,
-        owner_name: ownerName
-      }
-    }
-  });
+document.getElementById("login").style.display="none";
 
-  if (error) {
-    alert("حدث خطأ: " + error.message);
-    return;
-  }
-
-  alert("تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيد التسجيل إذا طُلب منك ذلك.");
 }
+
+// الرسائل
+
+function showMessage(id,message,type){
+
+const element=document.getElementById(id);
+
+element.textContent=message;
+
+element.className="message "+type;
+
+}
+
+// حفظ بيانات المطعم
+
+async function saveRestaurant(user,restaurantName,ownerName){
+
+const {error}=await db
+.from("restaurants")
+.upsert({
+owner_id:user.id,
+restaurant_name:restaurantName,
+owner_name:ownerName
+},{
+onConflict:"owner_id"
+});
+
+if(error) throw error;
+
+}
+
+// إنشاء حساب
+
+document.getElementById("registerForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const restaurantName=
+document.getElementById("restaurant").value.trim();
+
+const ownerName=
+document.getElementById("owner").value.trim();
+
+const email=
+document.getElementById("email").value.trim();
+
+const password=
+document.getElementById("password").value;
+
+try{
+
+const {data,error}=await db.auth.signUp({
+
+email:email,
+
+password:password,
+
+options:{
+data:{
+restaurant_name:restaurantName,
+owner_name:ownerName
+}
+}
+
+});
+
+if(error) throw error;
+
+if(data.session){
+
+await saveRestaurant(
+data.user,
+restaurantName,
+ownerName
+);
+
+showDashboard(
+restaurantName,
+ownerName
+);
+
+}else{
+
+showMessage(
+"registerMessage",
+"تم إنشاء الحساب. يرجى تأكيد بريدك الإلكتروني ثم تسجيل الدخول.",
+"success"
+);
+
+}
+
+}catch(error){
+
+showMessage(
+"registerMessage",
+error.message,
+"error"
+);
+
+}
+
+});
+
+// تسجيل الدخول
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const email=
+document.getElementById("loginEmail").value.trim();
+
+const password=
+document.getElementById("loginPassword").value;
+
+try{
+
+const {data,error}=await db.auth.signInWithPassword({
+
+email:email,
+
+password:password
+
+});
+
+if(error) throw error;
+
+const user=data.user;
+
+const metadata=user.user_metadata || {};
+
+const restaurantName=
+metadata.restaurant_name || "مطعمك";
+
+const ownerName=
+metadata.owner_name || "";
+
+await saveRestaurant(
+user,
+restaurantName,
+ownerName
+);
+
+showDashboard(
+restaurantName,
+ownerName
+);
+
+}catch(error){
+
+showMessage(
+"loginMessage",
+error.message,
+"error"
+);
+
+}
+
+});
+
+// لوحة التحكم
+
+function showDashboard(restaurant,owner){
+
+hidePanels();
+
+document.getElementById("dashboard").style.display="block";
+
+document.getElementById("restaurantTitle").textContent=restaurant;
+
+document.getElementById("ownerTitle").textContent=
+"المسؤول: "+owner;
+
+document.getElementById("dashboard").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+// تسجيل الخروج
+
+async function logoutRestaurant(){
+
+const {error}=await db.auth.signOut();
+
+if(error){
+
+alert(error.message);
+
+return;
+
+}
+
+document.getElementById("dashboard").style.display="none";
+
+showPanel("login");
+
+}
+
+// التحقق من الجلسة عند فتح الموقع
+
+async function checkSession(){
+
+const {data,error}=await db.auth.getSession();
+
+if(error || !data.session) return;
+
+const user=data.session.user;
+
+const metadata=user.user_metadata || {};
+
+try{
+
+await saveRestaurant(
+user,
+metadata.restaurant_name || "مطعمك",
+metadata.owner_name || ""
+);
+
+showDashboard(
+metadata.restaurant_name || "مطعمك",
+metadata.owner_name || ""
+);
+
+}catch(error){
+
+console.error(error.message);
+
+}
+
+}
+
+checkSession();
+
 </script>
+
 </body>
 </html>
