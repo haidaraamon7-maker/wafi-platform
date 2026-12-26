@@ -1,0 +1,6 @@
+{
+  "appId": "com.wafi.loyalty",
+  "appName": "WAFI",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
